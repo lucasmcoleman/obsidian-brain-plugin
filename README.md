@@ -1,6 +1,6 @@
 # Obsidian Brain (companion plugin)
 
-A thin Obsidian client for the [obsidian-brain](../README.md) semantic search server. It
+A thin Obsidian client for the [obsidian-brain](https://github.com/lucasmcoleman/obsidian-brain) semantic search server. It
 leans into the one thing a browser tab can't do: **query the brain using the active note as
 live context.**
 
@@ -25,11 +25,11 @@ This plugin isn't (yet) on the official community list, so install it as a beta 
 
 1. Install **BRAT** from Obsidian's Community Plugins browser, and enable it.
 2. Open the command palette → **BRAT: Add a beta plugin for testing**.
-3. Enter this repository's URL (or `owner/repo` if you've pushed it to GitHub) and confirm.
-   BRAT pulls `manifest.json` + `main.js` + `styles.css` from the latest tagged release.
+3. Enter `lucasmcoleman/obsidian-brain-plugin` and confirm. BRAT pulls `manifest.json`,
+   `main.js`, and `styles.css` from the latest release; [0.1.0](https://github.com/lucasmcoleman/obsidian-brain-plugin/releases/tag/0.1.0) includes all three.
 4. Enable **Obsidian Brain** in Settings → Community plugins.
 
-If you're iterating locally instead (no GitHub release yet), copy this plugin's built files
+If you're iterating locally instead, copy this plugin's built files
 into your vault manually:
 
 ```bash
@@ -54,13 +54,13 @@ Open Settings → **Obsidian Brain** and set:
 **The token is stored in plaintext** in this plugin's `data.json` inside
 `.obsidian/plugins/obsidian-brain/`, which most sync setups (including Obsidian LiveSync)
 replicate to every device. Use a dedicated token for this plugin, not a secret you reuse
-elsewhere — see the server's `deploy/README.md` "Security" section for how the container's
+elsewhere — see the server's [deployment security documentation](https://github.com/lucasmcoleman/obsidian-brain/blob/master/deploy/README.md#security) for how the container's
 `BRAIN_AUTH_TOKEN` is generated and rotated.
 
 ## Reaching a server that isn't on this machine
 
 The deployed server publishes to **loopback only** (`127.0.0.1:8053` on the host, never the
-LAN) precisely because its tools read *and write* the vault — see `deploy/README.md`. That
+LAN) precisely because its tools read *and write* the vault — see the [deployment documentation](https://github.com/lucasmcoleman/obsidian-brain/blob/master/deploy/README.md). That
 means:
 
 - **Same machine as the server:** `http://localhost:8053` just works.
